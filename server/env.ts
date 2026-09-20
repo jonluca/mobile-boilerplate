@@ -1,4 +1,6 @@
-import "dotenv/config";
+import { config } from "dotenv";
+
+config();
 
 function requireEnv(name: string) {
   const value = process.env[name];
