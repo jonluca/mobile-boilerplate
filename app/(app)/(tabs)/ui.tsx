@@ -102,11 +102,7 @@ export default function UiShowcaseScreen() {
           maybeShowToast("Primary action", "Swap this callback with your own product workflow.");
         }}
         onSecondaryAction={() => {
-          maybeShowToast(
-            "Secondary flow",
-            "This starter leaves the business logic intentionally generic.",
-            "info",
-          );
+          maybeShowToast("Secondary flow", "This starter leaves the business logic intentionally generic.", "info");
         }}
       />
 

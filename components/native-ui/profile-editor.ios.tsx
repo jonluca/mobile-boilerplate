@@ -1,11 +1,32 @@
 import React from "react";
-import { Button, Form, Host, Picker, Section, Text as SwiftText, TextField, Toggle } from "@expo/ui/swift-ui";
-import { buttonStyle, controlSize, disabled, pickerStyle, tag, textFieldStyle } from "@expo/ui/swift-ui/modifiers";
+import {
+  Button,
+  Form,
+  Host,
+  Picker,
+  Section,
+  Text as SwiftText,
+  TextField,
+  Toggle,
+  useNativeState,
+} from "@expo/ui/swift-ui";
+import {
+  buttonStyle,
+  controlSize,
+  disabled,
+  lineLimit,
+  pickerStyle,
+  tag,
+  textFieldStyle,
+} from "@expo/ui/swift-ui/modifiers";
 import { ACCENT_OPTIONS } from "@/lib/accent-theme";
 import type { NativeProfileEditorProps } from "@/components/native-ui/types";
 
-export function NativeProfileEditor({
-  formKey,
+export function NativeProfileEditor(props: NativeProfileEditorProps) {
+  return <NativeProfileEditorForm key={props.formKey} {...props} />;
+}
+
+function NativeProfileEditorForm({
   displayName,
   bio,
   accentTheme,
@@ -18,9 +39,11 @@ export function NativeProfileEditor({
   onEmailUpdatesEnabledChange,
   onSubmit,
 }: NativeProfileEditorProps) {
+  const displayNameState = useNativeState(displayName);
+  const bioState = useNativeState(bio);
+
   return (
     <Host
-      key={formKey}
       matchContents={{ vertical: true }}
       style={{
         width: "100%",
@@ -32,18 +55,17 @@ export function NativeProfileEditor({
       <Form>
         <Section title={"Profile"}>
           <TextField
-            defaultValue={displayName}
+            text={displayNameState}
             placeholder={"Display name"}
-            onChangeText={onDisplayNameChange}
+            onTextChange={onDisplayNameChange}
             modifiers={[textFieldStyle("roundedBorder")]}
           />
           <TextField
-            defaultValue={bio}
+            text={bioState}
             placeholder={"A short description for your account"}
-            multiline
-            numberOfLines={4}
-            onChangeText={onBioChange}
-            modifiers={[textFieldStyle("roundedBorder")]}
+            axis={"vertical"}
+            onTextChange={onBioChange}
+            modifiers={[textFieldStyle("roundedBorder"), lineLimit(4)]}
           />
         </Section>
 

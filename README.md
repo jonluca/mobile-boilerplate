@@ -5,9 +5,11 @@ A native-first Expo starter modeled on Palate's reusable architecture. It includ
 ## Prerequisites
 
 - Node.js 24
-- pnpm 10
+- pnpm 12
 - Xcode or Android Studio for development builds
 - PostgreSQL for the backend
+
+Type checking uses the stable native TypeScript 7 compiler. It is excluded from Expo's compiler version check; native dependencies follow Expo SDK 57's supported versions.
 
 ## Setup
 

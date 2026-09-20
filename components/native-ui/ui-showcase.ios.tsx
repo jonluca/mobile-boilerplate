@@ -1,6 +1,17 @@
 import React from "react";
-import { Button, Form, Host, Picker, Section, Slider, Text as SwiftText, TextField, Toggle } from "@expo/ui/swift-ui";
-import { buttonStyle, controlSize, pickerStyle, tag, textFieldStyle } from "@expo/ui/swift-ui/modifiers";
+import {
+  Button,
+  Form,
+  Host,
+  Picker,
+  Section,
+  Slider,
+  Text as SwiftText,
+  TextField,
+  Toggle,
+  useNativeState,
+} from "@expo/ui/swift-ui";
+import { buttonStyle, controlSize, lineLimit, pickerStyle, tag, textFieldStyle } from "@expo/ui/swift-ui/modifiers";
 import { ACCENT_OPTIONS } from "@/lib/accent-theme";
 import type { NativeUiShowcaseProps } from "@/components/native-ui/types";
 
@@ -18,6 +29,8 @@ export function NativeUiShowcase({
   onPrimaryAction,
   onSecondaryAction,
 }: NativeUiShowcaseProps) {
+  const notesState = useNativeState(notes);
+
   return (
     <Host
       matchContents={{ vertical: true }}
@@ -43,12 +56,11 @@ export function NativeUiShowcase({
 
         <Section title={"Inputs"} footer={<SwiftText>The text fields stay local to the screen state.</SwiftText>}>
           <TextField
-            defaultValue={notes}
+            text={notesState}
             placeholder={"Short notes for this demo surface"}
-            multiline
-            numberOfLines={4}
-            onChangeText={onNotesChange}
-            modifiers={[textFieldStyle("roundedBorder")]}
+            axis={"vertical"}
+            onTextChange={onNotesChange}
+            modifiers={[textFieldStyle("roundedBorder"), lineLimit(4)]}
           />
         </Section>
 

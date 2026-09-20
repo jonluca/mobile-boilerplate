@@ -12,12 +12,7 @@ export const authClient = createAuthClient({
     expoClient({
       scheme: "mobileboilerplate",
       storagePrefix: AUTH_STORAGE_PREFIX,
-      storage: {
-        getItem: (key) => SecureStore.getItem(key) ?? null,
-        setItem: (key, value) => {
-          SecureStore.setItem(key, value);
-        },
-      },
+      storage: SecureStore,
     }),
   ],
 });

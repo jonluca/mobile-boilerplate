@@ -1,5 +1,19 @@
 import React from "react";
-import { Button, Column, Divider, Host, Picker, Slider, Switch, Text, TextInput } from "@expo/ui/jetpack-compose";
+import {
+  Column,
+  ElevatedButton,
+  HorizontalDivider,
+  Host,
+  OutlinedButton,
+  Row,
+  SegmentedButton,
+  SingleChoiceSegmentedButtonRow,
+  Slider,
+  Switch,
+  Text,
+  TextField,
+  useNativeState,
+} from "@expo/ui/jetpack-compose";
 import { fillMaxWidth, padding, paddingAll } from "@expo/ui/jetpack-compose/modifiers";
 import { ACCENT_OPTIONS } from "@/lib/accent-theme";
 import type { NativeUiShowcaseProps } from "@/components/native-ui/types";
@@ -18,7 +32,7 @@ export function NativeUiShowcase({
   onPrimaryAction,
   onSecondaryAction,
 }: NativeUiShowcaseProps) {
-  const selectedIndex = ACCENT_OPTIONS.findIndex((option) => option.value === accentTheme);
+  const notesState = useNativeState(notes);
 
   return (
     <Host
@@ -32,46 +46,47 @@ export function NativeUiShowcase({
     >
       <Column modifiers={[fillMaxWidth(), paddingAll(18)]} verticalArrangement={{ spacedBy: 16 }}>
         <Text style={{ typography: "titleLarge", fontWeight: "700" }}>Buttons</Text>
-        <Button variant={"elevated"} onPress={onPrimaryAction}>
-          Run Primary Action
-        </Button>
-        <Button variant={"outlined"} onPress={onSecondaryAction}>
-          Open Secondary Flow
-        </Button>
+        <ElevatedButton onClick={onPrimaryAction}>
+          <Text>Run Primary Action</Text>
+        </ElevatedButton>
+        <OutlinedButton onClick={onSecondaryAction}>
+          <Text>Open Secondary Flow</Text>
+        </OutlinedButton>
 
-        <Divider />
+        <HorizontalDivider />
 
         <Text style={{ typography: "titleLarge", fontWeight: "700" }}>Inputs</Text>
         <Text style={{ typography: "labelLarge" }}>Notes</Text>
-        <TextInput
-          defaultValue={notes}
-          multiline
-          numberOfLines={4}
-          onChangeText={onNotesChange}
-          modifiers={[fillMaxWidth()]}
-        />
+        <TextField value={notesState} maxLines={4} onValueChange={onNotesChange} modifiers={[fillMaxWidth()]} />
 
-        <Divider />
+        <HorizontalDivider />
 
         <Text style={{ typography: "titleLarge", fontWeight: "700" }}>Controls</Text>
-        <Switch value={alertsEnabled} label={"Release alerts"} onValueChange={onAlertsEnabledChange} />
-        <Switch value={betaEnabled} label={"Experimental surfaces"} onValueChange={onBetaEnabledChange} />
+        <Row modifiers={[fillMaxWidth()]} horizontalArrangement={"spaceBetween"} verticalAlignment={"center"}>
+          <Text>Release alerts</Text>
+          <Switch value={alertsEnabled} onCheckedChange={onAlertsEnabledChange} />
+        </Row>
+        <Row modifiers={[fillMaxWidth()]} horizontalArrangement={"spaceBetween"} verticalAlignment={"center"}>
+          <Text>Experimental surfaces</Text>
+          <Switch value={betaEnabled} onCheckedChange={onBetaEnabledChange} />
+        </Row>
         <Text style={{ typography: "labelLarge" }}>Confidence Threshold: {Math.round(intensity)}%</Text>
         <Slider value={intensity} min={0} max={100} steps={100} onValueChange={onIntensityChange} />
 
         <Text style={{ typography: "labelLarge" }}>Accent Theme</Text>
-        <Picker
-          options={ACCENT_OPTIONS.map((option) => option.label)}
-          selectedIndex={selectedIndex}
-          variant={"segmented"}
-          onOptionSelected={({ nativeEvent }) => {
-            const selectedOption = ACCENT_OPTIONS[nativeEvent.index];
-            if (selectedOption) {
-              onAccentThemeChange(selectedOption.value);
-            }
-          }}
-          modifiers={[fillMaxWidth(), padding(0, 2, 0, 0)]}
-        />
+        <SingleChoiceSegmentedButtonRow modifiers={[fillMaxWidth(), padding(0, 2, 0, 0)]}>
+          {ACCENT_OPTIONS.map((option) => (
+            <SegmentedButton
+              key={option.value}
+              selected={option.value === accentTheme}
+              onClick={() => onAccentThemeChange(option.value)}
+            >
+              <SegmentedButton.Label>
+                <Text>{option.label}</Text>
+              </SegmentedButton.Label>
+            </SegmentedButton>
+          ))}
+        </SingleChoiceSegmentedButtonRow>
       </Column>
     </Host>
   );
